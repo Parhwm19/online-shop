@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+    <h2>{{ product.name }}</h2>
+    <small>{{ product.created }}</small>
+    <p>{{ product.price }} Tuman</p>
+    <img src="{{ product.image.url }}" style="width:300px;">
+    <p>{{ product.description }}</p>
+
+    <form action="{% url 'orders_app:cart_add' product.id %}" method="post" novalidate>
+    {% csrf_token %}
+    {{ form }}
+    <input type="submit" value="<ADD TO CART>">
+    </form>
+{% endblock %}
